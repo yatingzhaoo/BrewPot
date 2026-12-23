@@ -7,19 +7,26 @@
   <title>BrewPot | Product design for startups</title>
   <meta name="description"
     content="Product strategy, UX and UI design for startups. $3,500 USD per month, with up to 15 design hours per week." />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTDQN1ST88"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-RTDQN1ST88');
+    window.bpAnalyticsOff = document.cookie.split('; ').includes('bp_analytics_off=1');
+    try { window.bpAnalyticsOff ||= localStorage.getItem('bp_analytics_off') === '1'; } catch {}
+    if (window.bpAnalyticsOff) {
+      window['ga-disable-G-RTDQN1ST88'] = true;
+    } else {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-RTDQN1ST88');
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-RTDQN1ST88';
+      document.head.appendChild(tag);
+    }
   </script>
 
   <!-- Hotjar Tracking Code for BrewPot -->
   <script>
-    (function (h, o, t, j, a, r) {
+    if (!window.bpAnalyticsOff) (function (h, o, t, j, a, r) {
       h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
       h._hjSettings = { hjid: 5348025, hjsv: 6 };
       a = o.getElementsByTagName('head')[0];
@@ -33,7 +40,7 @@
   <link rel="alternate" type="text/markdown" href="/for-agents.md" title="BrewPot information for agents" />
   <link rel="stylesheet" href="/assets/calendar-embed-42e410ff.css">
   <script defer src="/assets/calendar-embed-b49986d6.js"></script>
-  <script type="module" crossorigin src="/assets/index-DUlDpr3n.js"></script>
+  <script type="module" crossorigin src="/assets/index-eaef0d1d1f.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-CyPyf6XH.css">
 </head>
 
