@@ -12,6 +12,7 @@ type PostHogClient = {
 
 declare global {
   interface Window {
+    bpAnalyticsOff?: boolean;
     posthog?: PostHogClient;
   }
 }
@@ -89,7 +90,7 @@ function installPageleaveTracking() {
 }
 
 function loadAnalytics() {
-  if (loading || typeof window === 'undefined') return;
+  if (loading || typeof window === 'undefined' || window.bpAnalyticsOff) return;
   loading = true;
 
   const script = document.createElement('script');

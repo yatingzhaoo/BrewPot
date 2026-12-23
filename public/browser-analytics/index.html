@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Browser analytics · BrewPot</title>
+<style>body{font:17px/1.55 system-ui;background:#faf9f6;color:#222;max-width:32rem;margin:12vh auto;padding:24px}h1{font-size:28px}button{background:#222;color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}small{display:block;margin-top:20px;color:#555}</style></head>
+<body><strong>BrewPot</strong><h1>Browser analytics</h1><p id="status" role="status"></p><button hidden id="toggle"></button><small>This preference applies to this browser profile on BrewPot only. Close any other BrewPot tabs before changing it. Clearing site data removes it.</small>
+<script>
+const key='bp_analytics_off', statusBox=document.querySelector('#status'), button=document.querySelector('#toggle');
+function off(){return document.cookie.split('; ').includes(key+'=1') || localStorage.getItem(key)==='1'}
+function paint(){
+ const active=off();
+ statusBox.textContent=active?'This browser is excluded from analytics.':'This browser is included in analytics.';
+ button.textContent=active?'Include this browser':'Exclude this browser';
+ button.hidden=false;
+}
+if(window.top===window.self){
+ try {paint()}catch{statusBox.textContent='Allow site storage to set this preference.'}
+ button.onclick=e=>{
+ if(!e.isTrusted)return;
+ try{
+ const disable=!off();
+ document.cookie=key+'=1; Domain=brewpot.co; Path=/; Secure; SameSite=Lax; Max-Age='+(disable?34560000:0);
+ if(disable)localStorage.setItem(key,'1');else localStorage.removeItem(key);
+ if(off()!==disable)throw Error();
+ paint();
+ }catch{statusBox.textContent='Could not save. Check site storage settings.'}
+ };
+}
+</script></body></html>
